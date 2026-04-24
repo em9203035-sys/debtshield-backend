@@ -1,0 +1,37 @@
+import express from "express";
+import cors from "cors";
+import morgan from "morgan";
+import authRouter from "./routes/auth.routes.js";
+import sessionRouter from "./routes/session.routes.js";
+import invoicesRouter from "./routes/invoices.routes.js";
+import contractsRouter from "./routes/contracts.routes.js";
+import counterpartiesRouter from "./routes/counterparties.routes.js";
+import analyticsRouter from "./routes/analytics.routes.js";
+import partnerWorkRouter from "./routes/partner-work.routes.js";
+import partnerDashboardRouter from "./routes/partner-dashboard.routes.js";
+import partnersRouter from "./routes/partners.routes.js";
+import recoveryIntakeRoutes from "./routes/recovery-intake.routes.js";
+import partnerApplicationRoutes from "./routes/partner-application.routes.js";
+import documentUploadRoutes from "./routes/document-upload.routes.js";
+export const app = express();
+app.use(cors());
+app.use(morgan("dev"));
+app.use(express.json());
+app.get("/health", (_req, res) => {
+    res.status(200).json({ success: true, data: { ok: true } });
+});
+app.get("/ready", (_req, res) => {
+    res.status(200).json({ success: true, data: { ready: true } });
+});
+app.use("/api/auth", authRouter);
+app.use("/api/session", sessionRouter);
+app.use("/api/invoices", invoicesRouter);
+app.use("/api/contracts", contractsRouter);
+app.use("/api/counterparties", counterpartiesRouter);
+app.use("/api/analytics", analyticsRouter);
+app.use("/api/partner/work", partnerWorkRouter);
+app.use("/api/partner/dashboard", partnerDashboardRouter);
+app.use("/api/partners", partnersRouter);
+app.use("/api/recovery-intake", recoveryIntakeRoutes);
+app.use("/api/partners/apply", partnerApplicationRoutes);
+app.use("/api/documents", documentUploadRoutes);

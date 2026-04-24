@@ -1,0 +1,29 @@
+import { Router } from "express";
+import { supabaseAdmin } from "../lib/supabase/admin.js";
+
+const router = Router();
+
+router.get("/", async (_req, res) => {
+  const { data, error } = await supabaseAdmin
+    .from("recovery_intakes")
+    .select("*")
+    .order("created_at", { ascending: false });
+
+  if (error) return res.status(500).json({ success: false, error: error.message });
+  res.status(200).json({ success: true, data: data || [] });
+});
+
+router.patch("/:id/status", async (req, res) => {
+  const { status } = req.body || {};
+  const { data, error } = await supabaseAdmin
+    .from("recovery_intakes")
+    .update({ status, updated_at: new Date().toISOString() })
+    .eq("id", req.params.id)
+    .select("*")
+    .single();
+
+  if (error) return res.status(500).json({ success: false, error: error.message });
+  res.status(200).json({ success: true, data });
+});
+
+export default router;

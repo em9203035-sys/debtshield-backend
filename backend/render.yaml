@@ -1,0 +1,15 @@
+services:
+  - type: web
+    name: protected-transaction-api
+    env: docker
+    dockerfilePath: ./backend/Dockerfile
+    rootDir: backend
+    plan: starter
+
+  - type: worker
+    name: protected-transaction-worker
+    env: docker
+    dockerfilePath: ./backend/Dockerfile
+    rootDir: backend
+    dockerCommand: npm run worker
+    plan: starter
