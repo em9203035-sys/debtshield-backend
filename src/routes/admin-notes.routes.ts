@@ -1,7 +1,10 @@
 import { Router } from "express";
+import { requireSupabaseAuth, requireAdmin } from "../middleware/supabase-auth.js";
 import { supabaseAdmin } from "../lib/supabase/admin.js";
 
 const router = Router();
+
+router.use(requireSupabaseAuth, requireAdmin);
 
 router.get("/", async (req, res) => {
   const owner_type = req.query.owner_type as string;

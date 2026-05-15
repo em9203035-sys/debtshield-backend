@@ -1,7 +1,10 @@
 import { Router } from "express";
+import { requireSupabaseAuth, requireAdmin } from "../middleware/supabase-auth.js";
 import { supabaseAdmin } from "../lib/supabase/admin.js";
 
 const router = Router();
+
+router.use(requireSupabaseAuth, requireAdmin);
 
 router.get("/", async (_req, res) => {
   const { data, error } = await supabaseAdmin

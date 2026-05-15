@@ -15,7 +15,8 @@ const envSchema = z.object({
   STRIPE_SECRET_KEY: z.string().default("test_key"),
   STRIPE_WEBHOOK_SECRET: z.string().default("test_secret"),
   RESEND_API_KEY: z.string().default("test_resend"),
-  EMAIL_FROM: z.string().email().default("test@example.com")
+  EMAIL_FROM: z.string().email().default("test@example.com"),
+  ADMIN_EMAILS: z.string().default("")
 });
 
 export const env = envSchema.parse(process.env);

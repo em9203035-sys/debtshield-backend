@@ -8,6 +8,7 @@ import documentUploadRoutes from "./routes/document-upload.routes.js";
 import recoveryIntakeAdminRoutes from "./routes/recovery-intake-admin.routes.js";
 import partnerApplicationAdminRoutes from "./routes/partner-application-admin.routes.js";
 import adminNotesRoutes from "./routes/admin-notes.routes.js";
+import recoveryMonitoringRoutes from "./routes/recovery-monitoring.routes.js";
 
 export const app = express();
 
@@ -29,3 +30,4 @@ app.use("/api/documents", documentUploadRoutes);
 app.use("/api/admin/recovery-intakes", recoveryIntakeAdminRoutes);
 app.use("/api/admin/partner-applications", partnerApplicationAdminRoutes);
 app.use("/api/admin/notes", adminNotesRoutes);
+app.use("/api/admin", recoveryMonitoringRoutes);
